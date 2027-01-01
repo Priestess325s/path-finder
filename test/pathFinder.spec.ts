@@ -65,6 +65,31 @@ describe(`PathFinder`, () => {
       });
     });
 
+    it(`should find Map entries alongside object and array properties`, () => {
+      const finder = new PathFinder({ endpoint: 'key' });
+      const endpoints = finder.find({
+        data: new Map([['key', 'value']]),
+        items: [{ key: 123 }],
+        nested: { key: true },
+      });
+
+      expect(endpoints.map(({ path, source }) => [path, source])).to.have.deep.members([
+        ['data<key>', 'value'],
+        ['items[0].key', 123],
+        ['nested.key', true],
+      ]);
+    });
+
+    it(`should map nested values under a symbol key in a root Map`, () => {
+      const data = new Map([[Symbol('slot'), { id: 42 }]]);
+      const endpoints = new PathFinder().map(data);
+
+      expect(endpoints.map(({ path }) => path)).to.deep.equal([
+        '<Symbol(slot)>',
+        '<Symbol(slot)>.id',
+      ]);
+    });
+
     it(`should collect endpoints with a RegExp`, () => {
       const pathFinder = new PathFinder({ endpoint: /ri/ });
       const endpoints = pathFinder.find(objectTraversal);
