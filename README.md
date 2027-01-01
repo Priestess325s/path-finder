@@ -100,17 +100,21 @@ const finder = new PathFinder({ endpoint: /^timestamp.*/ });
 const timestamps = finder.find(logData);
 ```
 
-Type-aware traversal automatically handles JavaScript's complete type spectrum including primitive values, ES6 collections, custom class instances, and function objects. The SourceIdentifier system ensures appropriate navigation strategies while maintaining metadata accuracy across diverse data types.
+Path Finder searches object properties, array elements, and Map entries. A Map key appears in angle brackets in the path to its value. Set values are not traversed.
 
 ```typescript
-// Handles Maps, Sets, Arrays, Objects, and primitives seamlessly
 const finder = new PathFinder({ endpoint: 'key' });
 const mixed = {
   data: new Map([['key', 'value']]),
   items: [{ key: 123 }],
   nested: { key: true },
 };
+
+finder.find(mixed).map(({ path }) => path);
+// ['data<key>', 'nested.key', 'items[0].key']
 ```
+
+Map keys with the same string representation share a path, so only the last value at that path is retained. With `strictHints`, a `<key>` segment cannot separate two consecutive hints.
 
 Controlled exploration through depth limitations and sample constraints enables efficient discovery operations within large-scale data structures while preventing memory exhaustion or performance degradation. Combined with breadth-first traversal, this approach optimizes discovery operations for shallow target locations.
 
