@@ -9,6 +9,6 @@ export class MapNavigator<T> extends Navigable<Map<any, T>> {
   }
 
   protected buildPath(currentPath: string, key: string | number): string {
-    return `${currentPath}<${key}>`;
+    return `${currentPath}<${String(key)}>`;
   }
 }
