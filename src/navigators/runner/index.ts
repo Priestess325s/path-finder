@@ -1,4 +1,9 @@
-import { ArrayNavigatorRule, ObjectNavigatorRule, PrimitiveNavigatorRule } from '../rules';
+import {
+  ArrayNavigatorRule,
+  MapNavigatorRule,
+  ObjectNavigatorRule,
+  PrimitiveNavigatorRule,
+} from '../rules';
 import type { NavigatorRuleConstruct, NavigatorRule } from '../rules';
 import type { NavigatorOptions } from '../../interfaces';
 import type { Navigator } from '../interfaces';
@@ -6,6 +11,7 @@ import type { Navigator } from '../interfaces';
 export abstract class NavigatorRunner {
   private static rules: NavigatorRuleConstruct<any>[] = [
     ArrayNavigatorRule,
+    MapNavigatorRule,
     ObjectNavigatorRule,
     PrimitiveNavigatorRule,
   ];
